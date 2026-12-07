@@ -17,14 +17,13 @@ h2{ font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:.4rem}
 main{ max-width:1000px;margin:0 auto;padding:0 18px 60px}
 section{ padding:44px 0 10px}
 .lead{ color:var(--mute);max-width:62ch;margin:0 0 20px}
-.hero{ padding:48px 0 8px}
-.hero p{ max-width:58ch;color:var(--mute);font-size:1.1rem}
+
+
 nav{ display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 nav a,button{ font:700 .95rem Nunito,sans-serif;border:2px solid var(--line);background:var(--bg2);color:var(--ink);padding:8px 16px;border-radius:999px;text-decoration:none;cursor:pointer}
 nav a:hover,button:hover{ border-color:var(--accent2)}
 :focus-visible{ outline:3px solid var(--accent);outline-offset:2px}
 .stage{ background:var(--bg2);border:2px solid var(--line);border-radius:20px;padding:12px}
-#sky{ width:100%;height:auto;max-height:640px;display:block}
 .orbit{ fill:none;stroke:var(--orbit);stroke-width:1.2}
 .pl{ cursor:pointer}
 .pl:hover circle.b{ stroke:var(--accent);stroke-width:3}
@@ -37,8 +36,7 @@ input[type=range]{ accent-color:var(--accent2)}
 :root[data-theme="dark"] .chips button[aria-pressed=true]{ color:#0d0f2b}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .chips button[aria-pressed=true]{ color:#0d0f2b}
 }
-.info{ background:var(--bg2);border:2px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:16px;grid-template-columns:150px 1fr;align-items:start}
-.info .dot{ width:130px;height:130px;border-radius:50%;margin:auto;box-shadow:inset -18px -12px 30px rgba(0,0,0,.35)}
+.info{ background:var(--bg2);border:2px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:16px;grid-template-columns:230px 1fr;align-items:start}
 .info h3{ font-size:1.8rem}
 .tag{ color:var(--accent2);font-weight:700;margin:0 0 6px}
 dl{ display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 18px;margin:12px 0 0}
@@ -46,9 +44,7 @@ dl div{ border-top:1px solid var(--line);padding-top:6px}
 dt{ font-size:.82rem;color:var(--mute)}
 dd{ margin:0;font-weight:700}
 .fact{ margin:10px 0 0}
-@media(max-width:640px){ .info{ grid-template-columns:1fr}
-.info .dot{ width:100px;height:100px}
-}
+@media(max-width:640px){ .info{ grid-template-columns:1fr} .viewer{ width:200px;margin:0 auto} }
 .bars{ background:var(--bg2);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
 .row{ display:grid;grid-template-columns:92px 1fr 96px;gap:10px;align-items:center;padding:4px 0;font-size:.95rem}
 .track{ height:16px;background:var(--bg);border-radius:8px;overflow:hidden}
@@ -72,3 +68,38 @@ footer{ text-align:center;color:var(--mute);font-size:.9rem;padding:20px}
 #gl{ width:100%;height:min(72vh,580px);border-radius:14px;overflow:hidden;background:#050714;touch-action:none}
 #gl canvas{ display:block;width:100%;height:100%;cursor:grab}
 
+.viewer{ aspect-ratio:1;width:100%;border-radius:16px;background:radial-gradient(circle at 50% 40%,#1a1f55,#050714);overflow:hidden;touch-action:none}
+.viewer canvas{ display:block;width:100%;height:100%;cursor:grab}
+
+/* ===== Mode terang/gelap: warna bawaan form (slider, kotak centang) ikut tema ===== */
+:root{ color-scheme:light}
+:root[data-theme="dark"]{ color-scheme:dark}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ color-scheme:dark} }
+.tema-btn{ position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:30;width:46px;height:46px;border-radius:50%;padding:0;font-size:1.3rem;line-height:1;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+
+/* ===== Banner langit (js/langit.js) ===== */
+.hero{ position:relative;overflow:hidden;isolation:isolate;border-radius:24px;margin-top:14px;padding:52px 28px 22px;color:#fff;background:#1b2257}
+.hero #langit{ position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,22,.55),rgba(4,6,22,.12) 62%,rgba(4,6,22,.3))}
+.hero h1{ color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.hero p{ max-width:58ch;color:rgba(255,255,255,.94);font-size:1.1rem;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.hero nav a{ background:rgba(255,255,255,.92);color:#1c1b3a;border-color:transparent}
+.hero nav a:hover{ background:#fff;border-color:var(--accent)}
+.hero .waktu{ margin:26px 0 0;font-size:.9rem;font-weight:700;opacity:.9}
+
+/* ===== Gerhana ===== */
+.gerhana{ display:grid;gap:14px;grid-template-columns:minmax(0,1fr) 360px;align-items:start}
+@media(max-width:880px){ .gerhana{ grid-template-columns:1fr} }
+#gh{ width:100%;height:min(62vh,470px);border-radius:14px;overflow:hidden;background:#050714;touch-action:none}
+#gh canvas{ display:block;width:100%;height:100%;cursor:grab}
+.ctrl .geser{ flex:1 1 260px}
+.ctrl .geser input{ flex:1;min-width:120px}
+.ctrl .cek{ font-weight:600;gap:6px}
+.side{ background:var(--bg2);border:2px solid var(--line);border-radius:20px;padding:16px}
+.side h3{ font-size:1.2rem;margin-bottom:8px}
+#ghDari{ width:100%;height:auto;display:block;border-radius:12px;background:#070a1c}
+.status{ font-weight:700;margin:12px 0 0;font-size:.98rem}
+.card{ background:var(--bg2);border:2px solid var(--line);border-radius:20px;padding:18px 22px;margin-top:14px}
+.card h3{ font-size:1.5rem}
+.card ul{ padding-left:1.2rem;margin:.4rem 0 .8rem}
+.aman{ border-left:5px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg2));padding:10px 14px;border-radius:10px}

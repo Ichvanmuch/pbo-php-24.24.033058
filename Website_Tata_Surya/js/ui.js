@@ -14,40 +14,49 @@
     tombolJeda.textContent = Scene3D.paused ? "Putar" : "Jeda";
   };
   document.getElementById("sp").oninput = function () { Scene3D.speed = +this.value; };
-  document.getElementById("ov").onclick = function () { Scene3D.focus(-1); };
+  document.getElementById("ov").onclick = function () { Scene3D.focus(null); };
 })();
 
-/* ---------- 2. Pilih planet + panel info ---------- */
-var tombolPlanet = document.getElementById("chips");
-var panelInfo = document.getElementById("info");
+/* ---------- 2. Pilih benda langit + panel info ----------
+   Urutan tombol: Matahari, planet (Bulan menyusul setelah Bumi). */
+var DAFTAR = [MATAHARI];
+PLANET.forEach(function (p) {
+  DAFTAR.push(p);
+  if (p.id === "bumi") DAFTAR.push(BULAN);
+});
 
-PLANET.forEach(function (p, i) {
+var tombolPlanet = document.getElementById("chips");
+var teksInfo = document.getElementById("infoTeks");
+
+DAFTAR.forEach(function (objek) {
   var tombol = document.createElement("button");
   tombol.type = "button";
-  tombol.textContent = p.nama;
+  tombol.textContent = objek.nama;
   tombol.setAttribute("aria-pressed", "false");
-  tombol.onclick = function () { pilihPlanet(i); };
+  tombol.onclick = function () { pilihObjek(objek.id); };
   tombolPlanet.appendChild(tombol);
 });
 
-function pilihPlanet(i) {
-  var p = PLANET[i];
-  Scene3D.focus(i);
+function pilihObjek(id) {
+  var objek = DAFTAR.filter(function (o) { return o.id === id; })[0];
+  Scene3D.focus(id);          // kamera di peta 3D menuju benda ini
+  Pratinjau3D.tampil(objek);  // penampil 3D kecil di panel info
   Array.prototype.forEach.call(tombolPlanet.children, function (t, k) {
-    t.setAttribute("aria-pressed", k === i ? "true" : "false");
+    t.setAttribute("aria-pressed", DAFTAR[k].id === id ? "true" : "false");
   });
-  panelInfo.innerHTML =
-    '<div class="dot" style="background:radial-gradient(circle at 32% 30%,' + p.warna + ',' + p.warna + ' 55%,#0006)"></div>' +
-    '<div><h3>' + p.nama + '</h3><p class="tag">' + p.kelompok + '</p><p class="fact">' + p.fakta + '</p>' +
-    '<dl>' +
-      baris("Diameter", p.diameter) + baris("Jarak ke Matahari", p.jarak) +
-      baris("Revolusi (1 tahun)", p.revolusi) + baris("Rotasi (1 hari)", p.rotasi) +
-      baris("Satelit alami", p.satelit) + baris("Suhu", p.suhu) +
-    '</dl></div>';
+  // kotak informasi: pakai "baris" kalau ada (Matahari, Bulan), kalau tidak pakai data planet
+  var baris = objek.baris || [
+    ["Diameter", objek.diameter], ["Jarak ke Matahari", objek.jarak],
+    ["Revolusi (1 tahun)", objek.revolusi], ["Rotasi (1 hari)", objek.rotasi],
+    ["Satelit alami", objek.satelit], ["Suhu", objek.suhu]
+  ];
+  teksInfo.innerHTML =
+    '<h3>' + objek.nama + '</h3><p class="tag">' + objek.kelompok + '</p><p class="fact">' + objek.fakta + '</p><dl>' +
+    baris.map(function (b) { return '<div><dt>' + b[0] + '</dt><dd>' + b[1] + '</dd></div>'; }).join("") +
+    '</dl>';
 }
-function baris(judul, isi) { return '<div><dt>' + judul + '</dt><dd>' + isi + '</dd></div>'; }
 
-Scene3D.onPick = pilihPlanet;   // ketuk planet di layar 3D = sama dengan menekan tombolnya
+Scene3D.onPick = pilihObjek;   // ketuk benda di layar 3D = sama dengan menekan tombolnya
 
 /* ---------- 3. Grafik "Bandingkan planet" ---------- */
 var areaGrafik = document.getElementById("bars");
@@ -106,14 +115,14 @@ function tampilkanSoal() {
 
 function tampilkanHasil() {
   var pesan = skor === KUIS.length ? "Sempurna! Kamu menguasai materi ini."
-            : skor >= 3 ? "Bagus! Baca lagi bagian planet yang masih keliru."
+            : skor >= KUIS.length * 0.6 ? "Bagus! Baca lagi bagian planet yang masih keliru."
             : "Ayo coba lagi setelah menjelajahi peta orbit.";
   areaKuis.innerHTML = '<p class="q">Skor akhir: ' + skor + ' dari ' + KUIS.length + '</p><p>' + pesan + '</p><button type="button" id="rs">Ulangi kuis</button>';
   document.getElementById("rs").onclick = function () { nomorSoal = 0; skor = 0; tampilkanSoal(); };
 }
 
 /* ---------- 5. Tampilan awal ---------- */
-pilihPlanet(2);       // panel info menampilkan Bumi
-Scene3D.focus(-1);    // tetapi kamera memperlihatkan seluruh tata surya
+pilihObjek("bumi");   // panel info menampilkan Bumi
+Scene3D.focus(null);  // tetapi kamera memperlihatkan seluruh tata surya
 gambarGrafik("diameter");
 tampilkanSoal();

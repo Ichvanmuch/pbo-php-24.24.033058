@@ -14,38 +14,51 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 
 <link rel="stylesheet" href="css/style.css">
+
+<!-- Terapkan pilihan mode terang/gelap sebelum halaman tampil (mencegah kedipan) -->
+<script>try{var t=localStorage.getItem("tema-tata-surya");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
-    <body>
-    <main>
-     <header class="hero">
-        <h1>Jelajah Tata Surya</h1>
-            <p>Klik planet yang sedang mengorbit Matahari, bandingkan ukuran dan jaraknya, lalu uji pemahamanmu lewat kuis. Cocok untuk belajar IPA kelas VII.</p>
-            <nav><a href="#orbit">Peta orbit</a><a href="#bandingkan">Bandingkan</a><a href="#kelompok">Jenis planet</a><a href="#kuis">Kuis</a></nav>
-        </header>
+<body>
+<button id="temaBtn" class="tema-btn" type="button" aria-label="Ganti mode terang atau gelap">🌙</button>
+
+<main>
+<header class="hero">
+<!-- Banner langit: animasi siang dan malam, mengikuti mode terang/gelap (js/langit.js) -->
+<canvas id="langit" aria-hidden="true"></canvas>
+<div class="hero-isi">
+<h1>Jelajah Tata Surya</h1>
+<p>Klik planet yang sedang mengorbit Matahari, bandingkan ukuran dan jaraknya, pelajari gerhana, lalu uji pemahamanmu lewat kuis. Cocok untuk belajar IPA kelas VII.</p>
+<nav><a href="#orbit">Peta orbit</a><a href="#bandingkan">Bandingkan</a><a href="#kelompok">Jenis planet</a><a href="#gerhana">Gerhana</a><a href="#kuis">Kuis</a></nav>
+<p class="waktu" id="langitWaktu">Siang</p>
+</div>
+</header>
 
 <section id="orbit">
 <h2>Peta orbit 3D</h2>
-    <p class="lead">Semua planet bergerak mengelilingi Matahari (revolusi). Planet yang dekat bergerak lebih cepat daripada yang jauh. Jarak dan ukuran pada peta ini tidak sesuai skala asli. Seret untuk memutar, cubit atau scroll untuk zoom, dan ketuk planet untuk melihat infonya.</p>
-        <div class="stage">
-        <div id="gl" role="img" aria-label="Animasi 3D delapan planet mengelilingi Matahari"></div>
-        <div class="ctrl">
-            <button id="pp" type="button">Jeda</button>
-           <button id="ov" type="button">Lihat semua</button>
-           <label>Kecepatan <input id="sp" type="range" min="0.5" max="6" step="0.5" value="2"></label>
-        </div>
-        </div>
-        <div class="chips" id="chips" role="group" aria-label="Pilih planet"></div>
-        <div class="info" id="info" aria-live="polite"></div>
+<p class="lead">Semua planet bergerak mengelilingi Matahari (revolusi). Planet yang dekat bergerak lebih cepat daripada yang jauh. Jarak dan ukuran pada peta ini tidak sesuai skala asli. Seret untuk memutar, cubit atau scroll untuk zoom, dan ketuk Matahari, planet, atau Bulan untuk melihat infonya.</p>
+<div class="stage">
+<div id="gl" role="img" aria-label="Animasi 3D delapan planet mengelilingi Matahari"></div>
+<div class="ctrl">
+<button id="pp" type="button">Jeda</button>
+<button id="ov" type="button">Lihat semua</button>
+<label>Kecepatan <input id="sp" type="range" min="0.5" max="6" step="0.5" value="2"></label>
+</div>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Pilih planet"></div>
+<div class="info">
+<div class="viewer" id="pv" title="Seret untuk memutar" aria-label="Model 3D benda yang dipilih"></div>
+<div id="infoTeks" aria-live="polite"></div>
+</div>
 </section>
 
 <section id="bandingkan">
 <h2>Bandingkan planet</h2>
 <p class="lead">Pilih besaran yang ingin dibandingkan.</p>
-    <div class="chips" id="mchips" role="group" aria-label="Pilih besaran">
-        <button type="button" data-m="diameter" aria-pressed="true">Diameter</button>
-        <button type="button" data-m="jarak" aria-pressed="false">Jarak ke Matahari</button>
-        <button type="button" data-m="revolusi" aria-pressed="false">Lama revolusi</button>
-    </div>
+<div class="chips" id="mchips" role="group" aria-label="Pilih besaran">
+<button type="button" data-m="diameter" aria-pressed="true">Diameter</button>
+<button type="button" data-m="jarak" aria-pressed="false">Jarak ke Matahari</button>
+<button type="button" data-m="revolusi" aria-pressed="false">Lama revolusi</button>
+</div>
 <div class="bars" id="bars"></div>
 </section>
 
@@ -59,19 +72,55 @@
 <p class="lead" style="margin-top:16px">Pluto dulu dianggap planet ke-9. Sejak 2006 Pluto digolongkan sebagai planet kerdil karena orbitnya belum bersih dari benda angkasa lain.</p>
 </section>
 
-<section id="kuis">
-<h2>Kuis kilat</h2>
-<p class="lead">Lima soal. Pilih jawaban, lalu baca penjelasannya.</p>
-<div class="quiz" id="quiz"></div>
-</section>
+<section id="gerhana">
+<h2>Gerhana Matahari dan Gerhana Bulan</h2>
+<p class="lead">Geser Bulan mengitari Bumi dan perhatikan kapan bayangan jatuh. Gunakan tombol di bawah untuk langsung menuju posisi gerhana. Ukuran dan jarak tidak sesuai skala asli.</p>
+<div class="chips" id="ghTab" role="group" aria-label="Pilih jenis gerhana">
+<button type="button" data-gh="matahari" aria-pressed="true">Gerhana Matahari</button>
+<button type="button" data-gh="bulan" aria-pressed="false">Gerhana Bulan</button>
+</div>
+<div class="gerhana">
+<div class="stage">
+<div id="gh" role="img" aria-label="Simulasi 3D Matahari, Bumi, dan Bulan untuk gerhana"></div>
+<div class="ctrl">
+<label class="geser">Posisi Bulan <input id="ghSudut" type="range" min="0" max="359" step="1" value="0"> <output id="ghDeg">0°</output></label>
+<button id="ghPlay" type="button">Putar</button>
+<button id="ghDekat" type="button">Dekatkan</button>
+<label class="cek"><input type="checkbox" id="ghMiring"> Orbit Bulan miring</label>
+<label class="cek"><input type="checkbox" id="ghBayang" checked> Tampilkan bayangan</label>
+</div>
+</div>
+<div class="side">
+<h3 id="ghJudulDari">Matahari dilihat dari Bumi</h3>
+<canvas id="ghDari" width="360" height="220" role="img" aria-label="Tampilan langit dari Bumi"></canvas>
+<p class="status" id="ghStatus" aria-live="polite"></p>
+</div>
+</div>
+<div class="card" id="ghTeks"></div>
+    </section>
+            <div style="text-align: center; margin-top: 15px;">
+                <p>Silahkan Scan QR atau Klik tombol dibawah ini</p> 
+            </div>      
+            <div style="text-align: center; margin-top: 15px;">
+                <img src="QR_Quiz.png" witdh="200" height="200">
+            </div>
+            <div style="text-align: center; margin-top: 15px;">
+                <button><a href="https://www.educaplay.com/learning-resources/31796999-jelajah_tata_surya_kuis_froggy_jumps.html" rel="stylesheet">QUIZ EDUCAPLAY</button>
+            </div>
+    </section>
 </main>
-<footer>Materi Tata Surya untuk jenjang SMP.</footer>
+<footer>Website ini dikembangkan oleh mahasiswa PTI</footer>
 
 <!-- Urutan pemuatan skrip penting, jangan ditukar -->
 <script src="js/textures.js"></script>  <!-- gambar tekstur (otomatis) -->
 <script src="js/models.js"></script>    <!-- bentuk bola dan cincin (otomatis) -->
-<script src="js/data.js"></script>      <!-- ISI MATERI: planet dan kuis (edit di sini) -->
-<script src="js/scene3d.js"></script>   <!-- tampilan 3D -->
+<script src="js/data.js"></script>      <!-- ISI MATERI: planet, Matahari, Bulan, kuis (edit di sini) -->
+<script src="js/util3d.js"></script>    <!-- fungsi bantu membuat bola/tekstur -->
+<script src="js/scene3d.js"></script>   <!-- peta orbit 3D -->
+<script src="js/preview3d.js"></script> <!-- penampil 3D kecil di panel info -->
+<script src="js/gerhana.js"></script>   <!-- simulasi gerhana -->
+<script src="js/langit.js"></script>    <!-- banner langit siang-malam -->
+<script src="js/tema.js"></script>      <!-- tombol mode terang/gelap -->
 <script src="js/ui.js"></script>        <!-- tombol, panel info, grafik, kuis -->
 </body>
 </html>
