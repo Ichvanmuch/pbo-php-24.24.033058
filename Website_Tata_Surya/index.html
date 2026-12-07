@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jelajah Tata Surya</title>
+
+<!-- Font (butuh internet; kalau offline otomatis memakai font bawaan) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Pustaka 3D three.js (butuh internet) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+    <body>
+    <main>
+     <header class="hero">
+        <h1>Jelajah Tata Surya</h1>
+            <p>Klik planet yang sedang mengorbit Matahari, bandingkan ukuran dan jaraknya, lalu uji pemahamanmu lewat kuis. Cocok untuk belajar IPA kelas VII.</p>
+            <nav><a href="#orbit">Peta orbit</a><a href="#bandingkan">Bandingkan</a><a href="#kelompok">Jenis planet</a><a href="#kuis">Kuis</a></nav>
+        </header>
+
+<section id="orbit">
+<h2>Peta orbit 3D</h2>
+    <p class="lead">Semua planet bergerak mengelilingi Matahari (revolusi). Planet yang dekat bergerak lebih cepat daripada yang jauh. Jarak dan ukuran pada peta ini tidak sesuai skala asli. Seret untuk memutar, cubit atau scroll untuk zoom, dan ketuk planet untuk melihat infonya.</p>
+        <div class="stage">
+        <div id="gl" role="img" aria-label="Animasi 3D delapan planet mengelilingi Matahari"></div>
+        <div class="ctrl">
+            <button id="pp" type="button">Jeda</button>
+           <button id="ov" type="button">Lihat semua</button>
+           <label>Kecepatan <input id="sp" type="range" min="0.5" max="6" step="0.5" value="2"></label>
+        </div>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Pilih planet"></div>
+        <div class="info" id="info" aria-live="polite"></div>
+</section>
+
+<section id="bandingkan">
+<h2>Bandingkan planet</h2>
+<p class="lead">Pilih besaran yang ingin dibandingkan.</p>
+    <div class="chips" id="mchips" role="group" aria-label="Pilih besaran">
+        <button type="button" data-m="diameter" aria-pressed="true">Diameter</button>
+        <button type="button" data-m="jarak" aria-pressed="false">Jarak ke Matahari</button>
+        <button type="button" data-m="revolusi" aria-pressed="false">Lama revolusi</button>
+    </div>
+<div class="bars" id="bars"></div>
+</section>
+
+<section id="kelompok">
+<h2>Dua kelompok planet</h2>
+<div class="zone">
+<div><h3>Planet dalam</h3><p>Merkurius, Venus, Bumi, Mars. Berada di dalam sabuk asteroid, berukuran kecil, bersifat padat dan berbatu (planet kebumian).</p></div>
+<div><h3>Sabuk asteroid</h3><p>Wilayah berisi banyak batuan angkasa di antara orbit Mars dan Jupiter. Di sini juga ada planet kerdil Ceres.</p></div>
+<div><h3>Planet luar</h3><p>Jupiter, Saturnus, Uranus, Neptunus. Berukuran besar, sebagian besar tersusun dari gas dan es, serta punya banyak satelit.</p></div>
+</div>
+<p class="lead" style="margin-top:16px">Pluto dulu dianggap planet ke-9. Sejak 2006 Pluto digolongkan sebagai planet kerdil karena orbitnya belum bersih dari benda angkasa lain.</p>
+</section>
+
+<section id="kuis">
+<h2>Kuis kilat</h2>
+<p class="lead">Lima soal. Pilih jawaban, lalu baca penjelasannya.</p>
+<div class="quiz" id="quiz"></div>
+</section>
+</main>
+<footer>Materi Tata Surya untuk jenjang SMP.</footer>
+
+<!-- Urutan pemuatan skrip penting, jangan ditukar -->
+<script src="js/textures.js"></script>  <!-- gambar tekstur (otomatis) -->
+<script src="js/models.js"></script>    <!-- bentuk bola dan cincin (otomatis) -->
+<script src="js/data.js"></script>      <!-- ISI MATERI: planet dan kuis (edit di sini) -->
+<script src="js/scene3d.js"></script>   <!-- tampilan 3D -->
+<script src="js/ui.js"></script>        <!-- tombol, panel info, grafik, kuis -->
+</body>
+</html>
