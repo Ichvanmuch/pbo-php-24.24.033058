@@ -103,3 +103,26 @@ footer{ text-align:center;color:var(--mute);font-size:.9rem;padding:20px}
 .card h3{ font-size:1.5rem}
 .card ul{ padding-left:1.2rem;margin:.4rem 0 .8rem}
 .aman{ border-left:5px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg2));padding:10px 14px;border-radius:10px}
+
+/* ===== Tujuan pembelajaran dan alur belajar ===== */
+.sub{ font-size:1.3rem;margin:26px 0 8px}
+.tp-judul{ font-weight:700;margin:0 0 10px}
+.tp-list{ list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.tp-item{ display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.tp-badge{ flex:none;background:var(--accent2);color:#fff;font-weight:800;font-size:.8rem;border-radius:999px;padding:3px 10px;margin-top:2px}
+:root[data-theme="dark"] .tp-badge{ color:#0d0f2b}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .tp-badge{ color:#0d0f2b} }
+.alur{ list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.langkah{ display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;background:var(--bg2);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.langkah .no{ width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;font:800 1.2rem "Baloo 2",system-ui,sans-serif;display:grid;place-items:center}
+:root[data-theme="dark"] .langkah .no{ color:#0d0f2b}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .langkah .no{ color:#0d0f2b} }
+.langkah h4{ margin:0 0 4px;font:800 1.1rem "Baloo 2",system-ui,sans-serif}
+.langkah h4 small{ font:600 .8rem Nunito,sans-serif;color:var(--mute);margin-left:6px}
+.langkah p{ margin:0 0 4px;font-size:.96rem}
+.langkah .melatih{ color:var(--accent2);font-weight:700;font-size:.85rem}
+.langkah .buka{ font-weight:700;border:2px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.langkah .buka:hover{ border-color:var(--accent2)}
+@media(max-width:640px){ .langkah{ grid-template-columns:42px 1fr} .langkah .buka{ grid-column:2;justify-self:start} }
+.tp-tag{ margin:0 0 6px;color:var(--accent2);font-weight:700;font-size:.9rem}
+#petTips ul{ padding-left:1.2rem;margin:.3rem 0 .8rem}

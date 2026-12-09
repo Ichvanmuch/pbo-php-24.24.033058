@@ -190,3 +190,45 @@ var GERHANA = {
   /* delapan fase, dihitung dari Bulan baru (sudut 0°) tiap 45° */
   fase: ["Bulan baru", "Bulan sabit awal", "Perempat pertama", "Cembung awal", "Purnama", "Cembung akhir", "Perempat akhir", "Bulan sabit akhir"]
 };
+
+/* ---------- 5. TUJUAN PEMBELAJARAN DAN PETUNJUK ALUR ----------
+   Tampil di bagian "Mulai di sini" (tepat di bawah banner).
+   tujuan : kode + kalimat tujuan (bahasa siswa)
+   alur   : langkah belajar berurutan
+              id     = id bagian di index.html (untuk tombol "Buka bagian" dan lencana TP)
+              tp     = nomor tujuan yang dilatih pada langkah itu
+              durasi = perkiraan waktu
+   tips   : petunjuk memakai kontrol */
+var PETUNJUK = {
+  pengantar: "Baca tujuan belajarnya dulu, lalu ikuti alur di bawah. Totalnya sekitar 45 menit dan boleh dibagi menjadi dua pertemuan.",
+  catatanCP: "Sesuai Capaian Pembelajaran IPA Fase D, elemen Pemahaman IPA (Bumi dan antariksa).",
+  tujuanJudul: "Setelah belajar dengan media ini, kamu diharapkan dapat:",
+  tujuan: [
+    { kode: 1, teks: "Menyebutkan anggota tata surya dan urutan planet dari Matahari." },
+    { kode: 2, teks: "Menjelaskan perbedaan rotasi dan revolusi beserta akibatnya (siang dan malam serta lamanya satu tahun)." },
+    { kode: 3, teks: "Membandingkan diameter, jarak, dan lama revolusi planet, lalu menyimpulkan hubungan jarak dengan lama revolusi." },
+    { kode: 4, teks: "Mengelompokkan planet dalam dan planet luar, menyebutkan cirinya, serta menjelaskan mengapa Pluto disebut planet kerdil." },
+    { kode: 5, teks: "Mendeskripsikan Matahari dan Bulan, termasuk alasan sisi Bulan yang sama selalu menghadap Bumi." },
+    { kode: 6, teks: "Menjelaskan terjadinya gerhana Matahari dan gerhana Bulan serta cara aman mengamatinya." },
+    { kode: 7, teks: "Menganalisis alasan gerhana tidak terjadi setiap bulan." }
+  ],
+  alur: [
+    { id: "orbit", judul: "Jelajahi peta orbit", durasi: "± 10 menit", tp: [1, 2, 5],
+      isi: "Putar peta dan ketuk Matahari, planet, atau Bulan untuk melihat modelnya. Atur kecepatan, lalu amati: planet mana yang paling cepat mengitari Matahari? Perhatikan juga Bulan yang mengitari Bumi." },
+    { id: "bandingkan", judul: "Bandingkan planet", durasi: "± 5 menit", tp: [3],
+      isi: "Ganti pilihan Diameter, Jarak ke Matahari, dan Lama revolusi. Cari polanya: apa hubungan jarak planet dengan lama revolusinya?" },
+    { id: "kelompok", judul: "Kenali jenis planet", durasi: "± 5 menit", tp: [4],
+      isi: "Baca perbedaan planet dalam dan planet luar, sabuk asteroid, dan alasan Pluto menjadi planet kerdil." },
+    { id: "gerhana", judul: "Pelajari gerhana", durasi: "± 15 menit", tp: [6, 7],
+      isi: "Pilih Gerhana Matahari atau Gerhana Bulan, lalu geser posisi Bulan. Lihat kapan bayangan jatuh dan perhatikan kotak “dilihat dari Bumi”. Centang “Orbit Bulan miring” untuk mencari tahu mengapa gerhana tidak terjadi tiap bulan." },
+    { id: "kuis", judul: "Uji pemahamanmu", durasi: "± 10 menit", tp: [1, 2, 3, 4, 6, 7],
+      isi: "Kerjakan kuis, baca penjelasan setiap jawaban, dan ulangi sampai paham. Kembali ke bagian yang masih terasa sulit bila perlu." }
+  ],
+  tips: [
+    "Seret layar 3D untuk memutar sudut pandang. Cubit atau gulir untuk memperbesar dan memperkecil.",
+    "Ketuk Matahari, planet, atau Bulan untuk melihat informasinya. Tombol Lihat semua mengembalikan tampilan ke seluruh tata surya.",
+    "Tombol bulan atau matahari di pojok kanan atas mengganti mode terang dan gelap.",
+    "Ukuran dan jarak di layar tidak sesuai skala asli agar semua benda terlihat."
+  ],
+  keselamatan: "Keselamatan: jangan menatap Matahari secara langsung, termasuk saat gerhana. Gunakan kacamata gerhana bersertifikat atau cara proyeksi lubang jarum."
+};

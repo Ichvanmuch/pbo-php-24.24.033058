@@ -25,6 +25,7 @@ tools/build_textures.py skrip pembuat js/textures.js
 ## Yang sering ingin diubah
 - **Ubah teks fakta/angka planet, Matahari, atau Bulan**: edit blok yang bersangkutan di `js/data.js`.
   Matahari dan Bulan memakai `baris` (daftar kotak info) agar isinya bebas.
+- **Ubah tujuan pembelajaran, alur belajar, atau tips**: edit objek `PETUNJUK` di `js/data.js` (bagian "Mulai di sini").
 - **Tambah atau ubah soal kuis**: edit daftar `KUIS` di `js/data.js`.
 - **Ubah teks pembahasan gerhana** (jenis, catatan keselamatan, pesan status): edit `GERHANA` di `js/data.js`.
 - **Mode terang/gelap**: warna diatur variabel CSS di `css/style.css`. Pilihan pengguna tersimpan di browser.

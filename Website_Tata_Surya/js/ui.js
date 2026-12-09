@@ -121,6 +121,36 @@ function tampilkanHasil() {
   document.getElementById("rs").onclick = function () { nomorSoal = 0; skor = 0; tampilkanSoal(); };
 }
 
+/* ---------- 4b. Tujuan pembelajaran dan alur belajar (data: PETUNJUK di data.js) ---------- */
+(function () {
+  var P = PETUNJUK;
+  document.getElementById("petPengantar").textContent = P.pengantar;
+  document.getElementById("petCP").textContent = P.catatanCP;
+  document.getElementById("petTujuanJudul").textContent = P.tujuanJudul;
+
+  document.getElementById("petTujuan").innerHTML = P.tujuan.map(function (t) {
+    return '<li class="tp-item"><span class="tp-badge">TP ' + t.kode + '</span><span>' + t.teks + '</span></li>';
+  }).join("");
+
+  document.getElementById("petAlur").innerHTML = P.alur.map(function (a, i) {
+    var kode = a.tp.map(function (k) { return k; }).join(", ");
+    return '<li class="langkah"><span class="no" aria-hidden="true">' + (i + 1) + '</span>' +
+      '<div class="isi"><h4>' + a.judul + ' <small>' + a.durasi + '</small></h4><p>' + a.isi + '</p>' +
+      '<p class="melatih">Melatih TP ' + kode + '</p></div>' +
+      '<a class="buka" href="#' + a.id + '">Buka bagian</a></li>';
+  }).join("");
+
+  document.getElementById("petTips").innerHTML =
+    '<h3>Tips memakai media</h3><ul>' + P.tips.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>' +
+    '<p class="aman">' + P.keselamatan + '</p>';
+
+  // lencana tujuan di judul tiap bagian yang melatihnya
+  P.alur.forEach(function (a) {
+    var judul = document.querySelector("#" + a.id + " > h2");
+    if (judul) judul.insertAdjacentHTML("afterend", '<p class="tp-tag">Melatih TP ' + a.tp.join(", ") + '</p>');
+  });
+})();
+
 /* ---------- 5. Tampilan awal ---------- */
 pilihObjek("bumi");   // panel info menampilkan Bumi
 Scene3D.focus(null);  // tetapi kamera memperlihatkan seluruh tata surya
